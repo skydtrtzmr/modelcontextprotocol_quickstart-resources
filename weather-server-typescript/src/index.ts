@@ -173,14 +173,14 @@ function generateMockWeatherData(city: string): MockWeatherData {
   // Return mock data for the specified city or default to New York
   const baseData = mockCities[city] || mockCities["New York"];
   
-  // Add some randomness to make it more realistic
+  // Remove randomness to make data consistent
   return {
     ...baseData,
-    temperature: (baseData.temperature || 20) + Math.floor(Math.random() * 3) - 1,
-    feelsLike: (baseData.feelsLike || 20) + Math.floor(Math.random() * 3) - 1,
-    humidity: Math.min(100, Math.max(0, (baseData.humidity || 50) + Math.floor(Math.random() * 10) - 5)),
-    pressure: (baseData.pressure || 1013) + Math.floor(Math.random() * 10) - 5,
-    windSpeed: Math.max(0, (baseData.windSpeed || 10) + Math.floor(Math.random() * 5) - 2),
+    temperature: baseData.temperature || 20,
+    feelsLike: baseData.feelsLike || 20,
+    humidity: baseData.humidity || 50,
+    pressure: baseData.pressure || 1013,
+    windSpeed: baseData.windSpeed || 10,
   } as MockWeatherData;
 }
 
@@ -417,7 +417,9 @@ server.tool(
 
 // Start the server
 async function main() {
+  console.error("Initializing Weather MCP Server...");
   const transport = new StdioServerTransport();
+  console.error("Connecting server to transport...");
   await server.connect(transport);
   console.error("Weather MCP Server running on stdio");
 }
